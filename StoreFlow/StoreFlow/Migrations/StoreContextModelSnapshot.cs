@@ -163,6 +163,26 @@ namespace StoreFlow.Migrations
                     b.ToTable("Products");
                 });
 
+            modelBuilder.Entity("StoreFlow.Entities.Todo", b =>
+                {
+                    b.Property<int>("TodoID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("TodoID"));
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("Status")
+                        .HasColumnType("bit");
+
+                    b.HasKey("TodoID");
+
+                    b.ToTable("Todos");
+                });
+
             modelBuilder.Entity("StoreFlow.Entities.Order", b =>
                 {
                     b.HasOne("StoreFlow.Entities.Customer", "Customer")

@@ -18,6 +18,7 @@ namespace StoreFlow.Context
 
         public DbSet<Order> Orders { get; set; }
         public DbSet<Activity> Activites { get; set; }
+        public DbSet<Todo> Todos { get; set; }
 
 
 

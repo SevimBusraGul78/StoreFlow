@@ -1,10 +1,11 @@
 ﻿@model List<Order>
+
 <div class="col-md-8 grid-margin stretch-card">
     <div class="card">
         <div class="card-body">
             <h4 class="card-title">
                 <i class="fas fa-table"></i>
-                Son Siparişer
+                Son Siparişler
             </h4>
             <div class="table-responsive">
                 <table class="table">
@@ -16,29 +17,48 @@
                             <th>Durum</th>
                         </tr>
                     </thead>
-                    
-                    @foreach(var item in Model)
-                    {
-                        <tbody>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            string badgeClass = item.Status switch
+                            {
+                                "Taşıma Durumunda" => "badge-warning",
+                                "İptal edildi" => "badge-danger",
+                                "Teslim edildi" => "badge-success",
+                                "Sipariş Alındı" => "badge-info",
+                                "Ödeme Bekleniyor" => "badge-primary",
+                                _ => "badge-secondary"
+                            };
+
                             <tr>
                                 <td class="font-weight-bold">
-                                    @item.Customer.CustomerName @item.Customer.CustomerSurname
+                                    @item.Customer?.CustomerName @item.Customer?.CustomerSurname
                                 </td>
                                 <td class="text-muted">
-                                    @item.Product.ProductName
+                                    @item.Product?.ProductName
                                 </td>
                                 <td>
                                     @item.OrderCount
                                 </td>
                                 <td>
-                                    <label class="badge badge-success badge-pill">@item.Status</label>
+                                    <label class="badge @badgeClass badge-pill">@item.Status</label>
                                 </td>
                             </tr>
-
-                        </tbody>
-                    }
-                </table>
+                        }
+                    </tbody>
+                </table> 
             </div>
+        </div>
+    </div>
+</div>
+<div class="col-md-4 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">
+                <i class="fas fa-calendar-alt"></i>
+                Takvim
+            </h4>
+            <div id="inline-datepicker-example" class="datepicker"></div>
         </div>
     </div>
 </div>
