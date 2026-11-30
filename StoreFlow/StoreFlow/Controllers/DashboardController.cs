@@ -8,5 +8,9 @@ namespace StoreFlow.Controllers
         {
             return View();
         }
+        public IActionResult Statistics()
+        {
+            return View();
+        }
     }
 }
