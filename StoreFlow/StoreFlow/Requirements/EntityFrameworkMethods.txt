@@ -1,0 +1,3 @@
+﻿ToList-Add-Find-Remove-Update
+Count-Min-Max-Sum-Avg
+FirstOrDefault
