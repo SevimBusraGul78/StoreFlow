@@ -153,8 +153,8 @@ namespace StoreFlow.Migrations
                     b.Property<decimal>("ProductPrice")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<decimal>("ProductStock")
-                        .HasColumnType("decimal(18,2)");
+                    b.Property<int>("ProductStock")
+                        .HasColumnType("int");
 
                     b.HasKey("ProductId");
 
