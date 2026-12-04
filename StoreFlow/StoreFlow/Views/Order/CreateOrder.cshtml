@@ -1,0 +1,49 @@
+﻿@model Order
+
+@{
+    ViewData["Title"] = "CreateOrder";
+    Layout = "~/Views/Layout/Index.cshtml";
+}
+
+<div class="row">
+    <div class="col-12 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Yeni Sipariş Ekleme Sayfası</h4>
+                <form class="forms-sample" method="post">
+
+                    <div class="form-group">
+                        <label asp-for="ProductId">Ürün Seçiniz</label>
+                        <select asp-for="ProductId" asp-items="@ViewBag.products" class="form-control">
+                            <option value="">-- Ürün Seçiniz --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="CustomerId">Müşteri Seçiniz</label>
+                        <select asp-for="CustomerId" asp-items="@ViewBag.customers" class="form-control">
+                            <option value="">-- Müşteri Seçiniz --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="OrderCount">Sipariş Adedi</label>
+                        <input type="text" class="form-control" placeholder="Sipariş Adedini Giriniz" asp-for="OrderCount">
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="UnitPrice">Birim Fiyat</label>
+                        <input type="text" class="form-control" placeholder="Birim Fiyatı Giriniz" asp-for="UnitPrice">
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="TotalPrice">Toplam Fiyat</label>
+                        <input type="text" class="form-control" placeholder="Toplam Fiyatı Giriniz" asp-for="TotalPrice">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary mr-2">Siparişi Ekle</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

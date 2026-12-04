@@ -19,6 +19,23 @@ namespace StoreFlow.Controllers
                  
             return View(values);
         }
+        public IActionResult CustomerGetByCity(string city)
+        {
+            // Sayfa ilk açıldığında city boş gelir, o zaman mesaj gösterme
+            if (!string.IsNullOrEmpty(city))
+            {
+                int count = _context.Customers.Count(x => x.CustomerCity == city);
+                if (count > 0)
+                {
+                    ViewBag.message = $"{city} şehrinde toplam {count} tane müşteri var";
+                }
+                else
+                {
+                    ViewBag.message = $"{city} şehrinde hiç müşteri yok";
+                }
+            }
+            return View();
+        }
 
         public IActionResult CustomerListOrderByDescBalance()
         {
