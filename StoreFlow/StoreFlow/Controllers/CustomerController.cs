@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using StoreFlow.Context;
 using StoreFlow.Entities;
+using StoreFlow.Models;
 
 namespace StoreFlow.Controllers
 {
@@ -92,5 +93,29 @@ namespace StoreFlow.Controllers
             _context.SaveChanges();
             return RedirectToAction("CustomerList");
         }
+        public IActionResult CustomerListByCity()
+        {
+            var groupedCustomers = _context.Customers.ToList().GroupBy(c => c.CustomerCity).ToList();
+            return View(groupedCustomers);
+        }
+        public IActionResult CustomersByCityCount()
+        {
+            var query = from c in _context.Customers
+                        group c by c.CustomerCity into cityGroup
+                        select new CustomerCityGroup
+                        {
+                            City = cityGroup.Key,
+                            CustomerCount = cityGroup.Count()
+
+                        };
+            var model=query.ToList();   
+            return View(model); 
+        }
+        public IActionResult CustomerCityList()
+        {
+            var values = _context.Customers.Select(x => x.CustomerCity).Distinct().ToList();
+            return View(values);        
+        }
+       
     }
 }
