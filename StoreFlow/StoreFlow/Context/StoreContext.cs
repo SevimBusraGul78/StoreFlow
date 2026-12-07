@@ -10,7 +10,7 @@ namespace StoreFlow.Context
             optionsBuilder.UseSqlServer("Server=SEVIMBUSRA\\SQLEXPRESS;initial Catalog=StoreFlowDb;integrated Security=true;trust server certificate=true");
         }
 
-        public DbSet<Category>Categories { get; set; }
+        public DbSet<Category> Categories { get; set; }
 
         public DbSet<Product> Products { get; set; }
 
@@ -19,14 +19,7 @@ namespace StoreFlow.Context
         public DbSet<Order> Orders { get; set; }
         public DbSet<Activity> Activites { get; set; }
         public DbSet<Todo> Todos { get; set; }
-
-
-
-
-
-
-
-
-
+           
+        public DbSet<Message> Messages { get; set; }
     }
 }

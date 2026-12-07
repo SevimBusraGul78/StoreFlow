@@ -17,7 +17,7 @@ namespace StoreFlow.Controllers
 
         public IActionResult ProductList()
         {
-            var values = _context.Products.Include( x => x.Category ).ToList();
+            var values = _context.Products.Include(x => x.Category).ToList();
             return View(values);
         }
         [HttpGet]
@@ -28,7 +28,7 @@ namespace StoreFlow.Controllers
                 Value = c.CategoryId.ToString(),
                 Text = c.CategoryName
             }).ToList();
-          ViewBag.categories = categories;  
+            ViewBag.categories = categories;
 
             return View();
         }
@@ -51,13 +51,13 @@ namespace StoreFlow.Controllers
         [HttpGet]
         public IActionResult UpdateProduct(int id)
         {
-                var categories = _context.Categories.Select(c => new SelectListItem
-                {
-                    Value = c.CategoryId.ToString(),
-                    Text = c.CategoryName
-                }).ToList();
-                ViewBag.categories = categories;
-                var value = _context.Products.Find(id);
+            var categories = _context.Categories.Select(c => new SelectListItem
+            {
+                Value = c.CategoryId.ToString(),
+                Text = c.CategoryName
+            }).ToList();
+            ViewBag.categories = categories;
+            var value = _context.Products.Find(id);
             return View(value);
         }
         [HttpPost]
@@ -69,14 +69,48 @@ namespace StoreFlow.Controllers
         }
         public IActionResult First5ProductList()
         {
-            var values=_context.Products.Include(x=>x.Category).Take(5).ToList(); 
-            return View(values);    
+            var values = _context.Products.Include(x => x.Category).Take(5).ToList();
+            return View(values);
         }
 
         public IActionResult Skip4ProductList()
         {
             var values = _context.Products.Include(x => x.Category).Skip(4).Take(10).ToList();
-            return View(values);     
-       }
+            return View(values);
+        }
+        public IActionResult CreateProductWithAttach()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public IActionResult CreateProductWithAttach(Product product)
+        {
+            var category = new Category { CategoryId = 1 };
+            _context.Categories.Attach(category);
+
+            var productValue = new Product
+            {
+                ProductName = product.ProductName,
+                ProductPrice = product.ProductPrice,
+                ProductStock = product.ProductStock,
+                Category = category
+            };
+            _context.Products.Add(productValue);
+            _context.SaveChanges();
+            return RedirectToAction("ProductList");
+        }
+
+
+        public IActionResult ProductCount()
+        {
+            var value = _context.Products.LongCount();
+            var lastProduct = _context.Products.OrderBy(x=>x.ProductId).Last();
+            ViewBag.v2=lastProduct.ProductName;
+            ViewBag.v = value;
+            return View();
+        }
     }
 }
+
+

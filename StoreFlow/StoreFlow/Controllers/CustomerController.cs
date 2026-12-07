@@ -2,6 +2,7 @@
 using StoreFlow.Context;
 using StoreFlow.Entities;
 using StoreFlow.Models;
+using System.Linq;
 
 namespace StoreFlow.Controllers
 {
@@ -116,6 +117,26 @@ namespace StoreFlow.Controllers
             var values = _context.Customers.Select(x => x.CustomerCity).Distinct().ToList();
             return View(values);        
         }
-       
+       public IActionResult ParallelCustomers()
+        {
+            var customers=_context.Customers.ToList();
+            var result = customers
+                .AsParallel()
+                .Where(c=>c.CustomerCity.StartsWith("A",StringComparison.OrdinalIgnoreCase))
+                .ToList();  
+            return View(result);    
+        }
+        public IActionResult CustomerListExceptCityİstanbul()
+        {
+            var allCustomers = _context.Customers.ToList();
+            var customersListInIstanbul = _context.Customers
+                .Where(x => x.CustomerCity == "İstanbul")
+                .Select(c=>c.CustomerCity)
+                .ToList();
+            var result = allCustomers.ExceptBy(customersListInIstanbul,c=>c.CustomerCity).ToList();
+
+            return View(result);
+        }
+
     }
 }
