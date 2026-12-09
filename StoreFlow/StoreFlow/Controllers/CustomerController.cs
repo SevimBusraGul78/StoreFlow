@@ -137,6 +137,25 @@ namespace StoreFlow.Controllers
 
             return View(result);
         }
+        public ActionResult CustomerListWithDefaultIfEmpty()
+        {
+            var customers = _context.Customers.Where(x => x.CustomerCity == "Batman").ToList().DefaultIfEmpty(new Customer
+            {
+                CustomerId = 0,
+                CustomerName = "Kayıt Yok",
+                CustomerSurname = "-------",
+                CustomerCity = "Ankara",
+            }).ToList();
+            return View(customers);
+        }
+        public IActionResult CustomerIntersectByCity()
+        {
+            var cityValues1 = _context.Customers.Where(x => x.CustomerCity == "İstanbul").Select(y => y.CustomerName + " " + y.CustomerSurname).ToList();
+            var cityValues2 = _context.Customers.Where(x => x.CustomerCity == "Ankara").Select(y => y.CustomerName + " " + y.CustomerSurname).ToList();
+            
+            var intersevtValues=cityValues1.Intersect(cityValues2).ToList();
+            return View(intersevtValues);
+        }
 
     }
 }

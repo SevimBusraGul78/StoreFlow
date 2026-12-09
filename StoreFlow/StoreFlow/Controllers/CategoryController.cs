@@ -61,5 +61,19 @@ namespace StoreFlow.Controllers
             _context.SaveChanges();
             return RedirectToAction("CategoryList");
         }
+        public IActionResult ReverseCategory()
+        {
+            var categoryValue = _context.Categories.First();
+            ViewBag.v = categoryValue.CategoryName;
+
+            var categoryValue2 = _context.Categories.SingleOrDefault(x => x.CategoryName == "Anne ve Bebek Ürünleri");
+            ViewBag.v2 = categoryValue2.CategoryStatus +"-"+ categoryValue2.CategoryId.ToString();
+
+             
+            var values=_context.Categories.OrderBy(x=>x.CategoryId).ToList();
+            values.Reverse();   
+            return View(values);
+        }
+
     }
 }
